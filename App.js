@@ -1,10 +1,15 @@
+import { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { Button, StyleSheet, Text, View } from 'react-native';
 
 export default function App() {
+  const [count, setCount] = useState(0);
+
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
+      <Text style={styles.title}>Моё первое приложение</Text>
+      <Text style={styles.text}>Нажатий: {count}</Text>
+      <Button title="Нажми меня" onPress={() => setCount(count + 1)} />
       <StatusBar style="auto" />
     </View>
   );
@@ -17,4 +22,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  title: { fontSize: 24, fontWeight: 'bold', marginBottom: 12 },
+  text: { fontSize: 18, marginBottom: 12 },
 });
